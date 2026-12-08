@@ -18,7 +18,7 @@ from petnihunter.common import fold
 EXACT, NEAR = 0.92, 0.70
 
 S = requests.Session()
-S.headers["User-Agent"] = "PetniHunter/0.1 (hackathon; mrittikajahan@iut-dhaka.edu)"
+S.headers["User-Agent"] = "PetniHunter/0.1 (hackathon; ayeshamashiat@iut-dhaka.edu)"
 WP = "https://bn.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
 
