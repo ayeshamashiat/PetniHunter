@@ -10,6 +10,9 @@ Thresholds (EXACT, NEAR) were fixed up front and sanity-checked on the TRAIN spl
 import re
 import time
 from difflib import SequenceMatcher
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 import requests
 
@@ -18,7 +21,7 @@ from petnihunter.common import fold
 EXACT, NEAR = 0.92, 0.70
 
 S = requests.Session()
-S.headers["User-Agent"] = "PetniHunter/0.1 (hackathon; ayeshamashiat@iut-dhaka.edu)"
+S.headers["User-Agent"] = os.environ.get("PETNIHUNTER_UA", "PetniHunter/0.1 (research prototype)")
 WP = "https://bn.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
 
