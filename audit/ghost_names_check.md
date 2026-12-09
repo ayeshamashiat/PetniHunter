@@ -53,4 +53,4 @@ For each invented name write **N** (sounds natural / could be real), **W** (weir
 | 47 | writer | প্রমোদরঞ্জন হক |  |
 | 48 | book | আনন্দভূষণ |  |
 | 49 | film | কাছের মানুষ সার্চ-২ |  |
-| 50 | book | নীল কেন |  |
+| 50 | book | নীল কেনар |  |
