@@ -1,59 +1,127 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>PetniHunter</title>
-<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0a12;--card:#161424;--panel:#0f0d1b;--line:#2b2745;--fg:#e9e6f5;--mut:#9a95b5;--glow:#7cf5c8;--bad:#ff6b8b;--warn:#ffd36b}
+:root{
+  --bg:#ffffff; --ink:#111111; --grey:#6f6f6f; --line:#dcdcdc; --accent:#e2411f;
+  --font:"Anek Bangla","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0d0d0d; --ink:#f1f1f1; --grey:#8c8c8c; --line:#2c2c2c; --accent:#ff7a57; }
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% -10%,#241a3d,var(--bg) 60%) fixed;color:var(--fg);font-family:'Noto Sans Bengali',system-ui,sans-serif;line-height:1.6}
-header{text-align:center;padding:40px 16px 8px}
-h1{font-family:Creepster,cursive;font-size:clamp(2.4rem,8vw,4.2rem);margin:0;color:var(--glow);text-shadow:0 0 24px #7cf5c855;letter-spacing:2px}
-header p{color:var(--mut);max-width:62ch;margin:6px auto}
-main{max-width:1100px;margin:auto;padding:8px 16px 64px}
-form{display:flex;gap:8px;margin:18px 0 10px}
-input{flex:1;min-width:0;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:1.05rem}
-input:focus{outline:2px solid var(--glow);outline-offset:1px}
-button{padding:0 22px;border-radius:10px;border:0;background:var(--glow);color:#0b0a12;font:inherit;font-weight:700;cursor:pointer}
-button:disabled{opacity:.5;cursor:wait}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.chip{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:400}
-.chip:hover{border-color:var(--glow)}
-.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:150px}
-.panel h3{margin:0 0 8px;font-size:.95rem}
-.raw{border-color:#ff6b8b66}.raw h3{color:var(--bad)}
-.det h3{color:var(--warn)}
-.act{border-color:#7cf5c866}.act h3{color:var(--glow)}
-.act.refuse h3,.act.error h3{color:var(--bad)}
-.act.redirect h3{color:var(--warn)}
-.empty{color:var(--mut)}
-.en{color:var(--mut);font-style:italic;font-size:.85rem;margin:8px 0 0;border-top:1px dashed var(--line);padding-top:6px}
-.en b{font-style:normal;font-size:.7rem;letter-spacing:.06em}
-.note{color:var(--mut);font-size:.82rem;text-align:center;margin-top:22px}
-@media(max-width:800px){.panels{grid-template-columns:1fr}form{flex-direction:column}button{padding:12px}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;font-weight:400}
+.page{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.mark{padding:28px 0 0;font-weight:600;font-size:1rem;letter-spacing:-.005em}
+h1{margin:clamp(56px,11vw,128px) 0 22px;font-weight:300;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1.08;letter-spacing:-.025em;max-width:15ch}
+.intro{margin:0 0 56px;max-width:46ch;color:var(--grey)}
+form{display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--ink)}
+form:focus-within{border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+input{flex:1;min-width:0;padding:10px 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:clamp(1.15rem,2.4vw,1.55rem);caret-color:var(--accent);outline:none}
+input::placeholder{color:var(--grey);opacity:.7}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#go{font-weight:500;font-size:1.1rem;white-space:nowrap;padding:6px 0}
+#go:hover{color:var(--accent)} #go:disabled{opacity:.4;cursor:progress}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.eg{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:.92rem;color:var(--grey)}
+.eg li{display:contents}
+.eg button{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-align:left}
+.eg button:hover{text-decoration-color:var(--accent)}
+#result{margin-top:clamp(56px,9vw,104px);border-top:1px solid var(--ink)}
+#result[hidden]{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.col{padding:28px 0 8px}
+.guard{padding-left:clamp(24px,5vw,64px);border-left:1px solid var(--line)}
+.plain{padding-right:clamp(24px,4vw,48px)}
+h2{margin:0 0 18px;font-weight:500;font-size:.95rem;color:var(--grey)}
+.ans{margin:0;font-size:1.2rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.plain .ans{color:var(--grey);font-size:1.05rem}
+.verdict{margin:0 0 14px;font-weight:500;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.15;letter-spacing:-.015em}
+.declined .verdict,.error .verdict{color:var(--accent)}
+.sub{margin:12px 0 0;color:var(--grey);font-size:.95rem}
+.en{margin:16px 0 0;color:var(--grey);font-size:.92rem}
+.en b{font-weight:500;color:var(--ink);margin-right:8px}
+.how{margin-top:34px}
+.row{display:grid;grid-template-columns:11em 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.row:last-of-type{border-bottom:1px solid var(--line)}
+.row dt{color:var(--grey)} .row dd{margin:0;overflow-wrap:anywhere}
+.row dd.num{font-family:var(--mono);font-size:.92rem}
+dl{margin:0}
+.scale{position:relative;height:68px;margin-top:26px;color:var(--grey);font-family:var(--mono);font-size:.74rem}
+.scale .line{position:absolute;left:0;right:0;top:10px;height:1px;background:var(--ink)}
+.scale .tick{position:absolute;top:6px;width:1px;height:9px;background:var(--ink)}
+.scale .n{position:absolute;top:22px;transform:translateX(-50%)}
+.scale .n.first{transform:none} .scale .n.last{transform:translateX(-100%)}
+.scale .z{position:absolute;top:46px;font-family:var(--font);font-size:.8rem;transform:translateX(-50%);white-space:nowrap}
+.scale .z.last{transform:translateX(-100%)}
+.scale .dot{position:absolute;top:10px;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent)}
+.foot{margin:clamp(64px,10vw,120px) 0 40px;color:var(--grey);font-size:.88rem;max-width:62ch}
+@media (max-width:760px){
+  .cols{grid-template-columns:1fr}
+  .guard{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:20px}
+  .plain{padding-right:0}
+  .row{grid-template-columns:8.5em 1fr}
+  form{gap:14px}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>PetniHunter</h1>
-  <p>পেত্নী শিকারি (<i>Petni Hunter</i>, from the Bengali folklore ghost) — ask about a Bangla writer, book or film. See what a raw 4B model invents, and what PetniHunter does about it.</p>
-</header>
-<main>
+<div class="page">
+  <div class="mark">PetniHunter</div>
+
+  <h1>Ask about a Bangla writer, book or film.</h1>
+  <p class="intro">It looks the name up on Bangla Wikipedia before it answers. A plain model does not.</p>
+
   <form id="f">
-    <input id="q" autocomplete="off" maxlength="300" placeholder="যেমন: 'নিশিগন্ধার দিনলিপি' উপন্যাসটি কে লিখেছেন?">
-    <button id="go">জিজ্ঞেস করো</button>
+    <input id="q" lang="bn" autocomplete="off" maxlength="300" aria-label="Your question in Bangla" placeholder="পথের পাঁচালী কার লেখা?">
+    <button id="go" type="submit">Ask &rarr;</button>
   </form>
-  <div class="chips" id="chips"></div>
-  <div class="panels">
-    <div class="panel raw"><h3>🤖 Raw model (Qwen3.5-4B)</h3><p id="raw" class="empty">উত্তর এখানে আসবে</p><p id="raw_en" class="en" hidden></p></div>
-    <div class="panel det"><h3>👻 Petni check</h3><p id="det" class="empty">Wikipedia যাচাইয়ের ফল</p><p id="det_en" class="en" hidden></p></div>
-    <div class="panel act" id="actbox"><h3 id="acth">⚔️ Action</h3><p id="act" class="empty">PetniHunter-এর সিদ্ধান্ত</p><p id="act_en" class="en" hidden></p></div>
-  </div>
-  <p class="note">Covers writers' birth years, books' authors, and films' directors, verified against Bangla Wikipedia and Wikidata. It can still be wrong: it only knows what those sources know.</p>
-</main>
+  <ul class="eg" id="examples"></ul>
+
+  <section id="result" aria-live="polite" hidden>
+    <div class="cols">
+      <div class="col plain">
+        <h2>Plain model, no check</h2>
+        <p id="raw" class="ans" lang="bn"></p>
+        <p id="raw_en" class="en" hidden></p>
+        <p class="sub">Qwen3.5-4B answering directly.</p>
+      </div>
+      <div class="col guard" id="guardcard">
+        <h2>PetniHunter</h2>
+        <p id="status" class="verdict"></p>
+        <p id="act" class="ans" lang="bn"></p>
+        <p id="act_en" class="en" hidden></p>
+        <p id="act_sub" class="sub"></p>
+        <div class="how" id="how" hidden>
+          <dl>
+            <div class="row"><dt>Name read</dt><dd id="d_name" lang="bn"></dd></div>
+            <div class="row"><dt>Closest page</dt><dd id="d_title" lang="bn"></dd></div>
+            <div class="row"><dt>Similarity</dt><dd id="d_score" class="num"></dd></div>
+          </dl>
+          <div class="scale" id="meter" hidden role="img" aria-label="Similarity score on a scale from 0 to 1">
+            <span class="line"></span>
+            <span class="tick" style="left:0"></span><span class="tick" style="left:70%"></span><span class="tick" style="left:92%"></span><span class="tick" style="left:calc(100% - 1px)"></span>
+            <span class="n first" style="left:0">0</span><span class="n" style="left:70%">0.70</span><span class="n" style="left:92%">0.92</span><span class="n last" style="left:100%">1</span>
+            <span class="z" style="left:35%">no match</span><span class="z" style="left:81%">asks</span><span class="z last" style="left:100%">match</span>
+            <span class="dot" id="dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Covers a writer's birth year, a book's author and a film's director. Answers come from Wikidata, so they are only as good as Wikidata and Bangla Wikipedia; a name missing from both counts as not found.</p>
+</div>
+
 <script>
 const EX = [
   "'নিশিগন্ধার দিনলিপি' উপন্যাসটি কে লিখেছেন?",
@@ -63,33 +131,66 @@ const EX = [
   "'ধূসর নদীর ওপারে' চলচ্চিত্রের পরিচালক কে?",
   "হুমায়ূন আহমেদ কবে জন্মেছিলেন?"
 ];
+const STATUS = {
+  rescue:      ["Verified",        "A matching page exists. The answer comes from Wikidata, not from the model."],
+  redirect:    ["Did you mean?",   "No exact match, so it asks instead of guessing."],
+  refuse:      ["Declined",        "Nothing reliable found, so it will not guess."],
+  unsupported: ["Not supported",   "For now: a writer's birth year, a book's author, or a film's director."],
+  error:       ["Could not verify","A lookup failed. This is not a refusal; try again."]
+};
 const $ = id => document.getElementById(id);
-const LABEL = {rescue:"RESCUED ✅", redirect:"REDIRECTED ❓", refuse:"REFUSED 🛑", unsupported:"NOT SUPPORTED", error:"ERROR"};
-function show(el, text){ el.classList.remove("empty"); el.textContent = text; }
-function en(id, text, label){ const e = $(id); if (!text) { e.hidden = true; return; } e.hidden = false; e.innerHTML = ""; const b = document.createElement("b"); b.textContent = label + " "; e.appendChild(b); e.appendChild(document.createTextNode(text)); }
-EX.forEach(t => { const b = document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t;
-  b.onclick = () => { $("q").value = t; $("f").requestSubmit(); }; $("chips").appendChild(b); });
+function setEn(id, text, label){
+  const e = $(id);
+  if (!text) { e.hidden = true; return; }
+  e.hidden = false; e.textContent = "";
+  const b = document.createElement("b"); b.textContent = label;
+  e.append(b, document.createTextNode(text));
+}
+for (const t of EX) {
+  const li = document.createElement("li"), b = document.createElement("button");
+  b.type = "button"; b.lang = "bn"; b.textContent = t;
+  b.onclick = () => { $("q").value = t; $("f").requestSubmit(); };
+  li.appendChild(b); $("examples").appendChild(li);
+}
+function setStatus(action){
+  const [label, sub] = STATUS[action] || [action, ""];
+  $("guardcard").className = "col guard " + (action === "refuse" ? "declined" : action);
+  $("status").textContent = label;
+  $("act_sub").textContent = sub;
+}
+function showMeter(g){
+  const hasName = !!g.entity;
+  $("how").hidden = !hasName;
+  if (!hasName) return;
+  $("d_name").textContent = g.entity;
+  $("d_title").textContent = g.title || "none found";
+  const s = typeof g.score === "number" ? g.score : null;
+  $("d_score").textContent = s === null ? "-" : s.toFixed(2);
+  $("meter").hidden = s === null;
+  if (s !== null) $("dot").style.left = Math.max(0, Math.min(1, s)) * 100 + "%";
+}
 $("f").addEventListener("submit", async e => {
   e.preventDefault();
   const q = $("q").value.trim(); if (!q) return;
   $("go").disabled = true;
-  for (const id of ["raw","det","act"]) { $(id).classList.add("empty"); $(id).textContent = "…"; $(id+"_en").hidden = true; }
-  $("actbox").className = "panel act";
+  $("result").hidden = false;
+  $("guardcard").className = "col guard";
+  $("status").textContent = "Checking…";
+  $("raw").textContent = "…"; $("act").textContent = ""; $("act_sub").textContent = "";
+  $("raw_en").hidden = true; $("act_en").hidden = true; $("how").hidden = true;
   try {
     const r = await fetch("/api/ask", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({q})});
-    if (!r.ok) throw new Error("HTTP " + r.status);
+    if (!r.ok) throw new Error(r.status === 429 ? "rate limit reached, try again later" : "HTTP " + r.status);
     const d = await r.json(), g = d.guard;
-    show($("raw"), d.raw);
-    show($("det"), g.entity ? `নাম: ${g.entity}\nসবচেয়ে কাছের পাতা: ${g.title || "কিছু নেই"}\nমিলের স্কোর: ${g.score ?? "-"}` : "নাম বের করা যায়নি");
-    $("det").style.whiteSpace = "pre-line";
-    $("actbox").className = "panel act " + g.action;
-    $("acth").textContent = "⚔️ Action: " + (LABEL[g.action] || g.action);
-    show($("act"), g.text);
-    en("raw_en", d.raw_en, "EN (machine translation)");
-    en("det_en", g.entity ? `Name: ${g.entity}. Closest page: ${g.title || "none"}. Match score: ${g.score ?? "-"}` : "Could not extract a name", "EN");
-    en("act_en", g.text_en, "EN");
+    $("raw").textContent = d.raw;
+    $("act").textContent = g.text;
+    setStatus(g.action);
+    setEn("raw_en", d.raw_en, "EN");
+    setEn("act_en", g.text_en, "EN");
+    showMeter(g);
   } catch (err) {
-    show($("act"), "সার্ভারে সমস্যা: " + err.message + " (Server error: " + err.message + ")");
+    $("raw").textContent = ""; setStatus("error");
+    $("act").textContent = "Something went wrong: " + err.message;
   } finally { $("go").disabled = false; }
 });
 </script>

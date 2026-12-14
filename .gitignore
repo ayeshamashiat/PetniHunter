@@ -17,3 +17,6 @@ __pycache__/
 video/list.txt
 video/scenes/
 !.env.example
+
+# frozen web-response cache for guard ablations (large; regenerate with scripts/guard_ablate.py)
+data/cache/
