@@ -175,8 +175,11 @@ def print_report(items, title):
 
 
 # ---------------------------------------------------------------- loading
+DATASET = ROOT / "data" / "dataset.jsonl"      # --dataset can point at another file, e.g. a stress set
+
+
 def load_dataset_rows(split):
-    return [r for r in map(json.loads, open(ROOT / "data" / "dataset.jsonl", encoding="utf-8")) if r["split"] == split]
+    return [r for r in map(json.loads, open(DATASET, encoding="utf-8")) if r["split"] == split]
 
 
 def load_excluded(path, keys=None):
@@ -296,6 +299,7 @@ def main():
     p.add_argument("--name", help="name for a --guard run; output goes to results/<name>.jsonl")
     p.add_argument("--out", help="override the output path of a --guard run")
     p.add_argument("--split", default="test")
+    p.add_argument("--dataset", help="dataset file to run a --guard on (default data/dataset.jsonl); its rows need a 'split' field")
     p.add_argument("--limit", type=int, help="run on a random (seeded) subset of this size, e.g. for timing")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--retry-errors", action="store_true", help="with --guard: re-run rows whose action is 'error'")
@@ -304,6 +308,9 @@ def main():
     p.add_argument("--exclude-keys", help="comma-separated keys of that file to use (default: all)")
     p.add_argument("--selftest", action="store_true")
     a = p.parse_args()
+    if a.dataset:
+        global DATASET
+        DATASET = Path(a.dataset)
 
     if a.selftest:
         sys.exit(selftest())

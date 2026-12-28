@@ -1,5 +1,7 @@
 # 👻 PetniHunter — পেত্নী শিকারি
 
+**Summary.** Small open language models confidently describe Bangla writers, books and films that do not exist: plain Qwen3.5-4B answered 96.3% of questions about invented names as if they were real. I built PetniHunter, a guard that looks the entity up on Bangla Wikipedia and Wikidata before the model answers, then refuses, asks "did you mean…?", or answers from Wikidata with a source. On 2,367 test items it answered 0.1% of invented names and got 86.6% of real names right (F-score 91.9), but these are ceilings, not general claims: the invented names were filtered with the same Wikipedia search the guard uses, and the gold answers come from Wikidata.
+
 **Hunting *ghost entities* in Bangla AI — and acting on them.**
 
 A *ghost entity* is a person, book or film that does not exist, but that a language model will happily describe.
@@ -45,7 +47,7 @@ Full tables: [`results/tables.md`](results/tables.md). Raw outputs for every sys
 - **The ghosts are partly self-fulfilling.** I kept only invented names that a Bangla Wikipedia search could not find — the same search the guard uses. Refusing them is therefore almost guaranteed. Spliced-name ghosts (HalluLens's *MixedEntities*) control for name *style* (a name-shape classifier scores ~chance on them, AUC 0.46–0.62, vs 0.72–0.80 on LLM-invented names) but not for this.
 - **Homonyms are the real hard case.** On the *train* split, before I added an entity-type check, 5 of 1,005 ghosts matched a real person with the same name. The check fixed that; on test, the one surviving "ghost" (*প্রতিশ্রুতি*, "Promise") is a common word that is also a real 2001 film.
 - **The guard was changed once after I saw a demo failure** (redirect candidates were not type-checked). The test set was therefore run twice. Both runs are saved (`results/guard_v1.jsonl`, `results/guard.jsonl`); the fix improved misspelling handling 65.2% → 70.0% and changed nothing else.
-- **My answer checker is rule-based** (Bangla spelling folding, not an LLM judge) and has known false "wrong"s (e.g. an invisible character in a name; Wikidata listing two birth years). A blind human audit of 100 outputs measures its agreement — see below.
+- **My answer checker is rule-based** (Bangla spelling folding, not an LLM judge) and has known false "wrong"s (e.g. an invisible character in a name; Wikidata listing two birth years). A blind human audit of 100 outputs is planned but not done, so the checker's agreement with a human has not been measured — see below.
 - Writers, books and films only; needs internet; Bangla Wikipedia coverage limits what it can rescue (11.5% of real names go unanswered).
 
 ## Try it
@@ -94,11 +96,11 @@ python scripts/eval_guard.py test && python scripts/retry_errors.py
 python scripts/report_standard.py && python scripts/make_charts.py
 ```
 
+`shortcut_check.py` also needs scikit-learn and `make_charts.py` needs matplotlib; neither is in `requirements.txt` (`pip install scikit-learn matplotlib`).
+
 ## Human audit
 
-`audit/output_audit.md` is a blind sheet of 100 sampled outputs; `scripts/audit_score.py` reports how often the automatic checker agrees with a human reading.
-
-> **[AUDIT RESULT — fill in after the audit, or delete this section if it is not done]**
+Planned, not done. `audit/output_audit.md` is a blind sheet of 100 sampled outputs, and `scripts/audit_score.py` will report how often the automatic checker agrees with a human reading. The sheet has not been labelled yet, so there is no agreement number. The scorer needs `audit/.key.json` (the hidden automatic verdicts), which is kept out of the repository so the audit stays blind.
 
 ## Deploy
 
@@ -116,4 +118,5 @@ HalluLens (Bang et al., 2025) · SimpleQA (Wei et al., 2024) · R-Tuning (Zhang 
 ## Credits & licence
 
 Qwen3.5 (Alibaba, open weights) · Tinker (Thinking Machines) · Wikipedia & Wikidata (CC BY-SA / CC0) · Creepster font (SIL OFL).
-**Licence: _to be chosen by the author before publishing._**
+
+**Licence:** not chosen yet for the code. Wikipedia and Wikidata content keeps its own licences (CC BY-SA / CC0), and the Creepster font is under the SIL OFL.

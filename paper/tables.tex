@@ -1,0 +1,101 @@
+% Generated 2026-12-16 by scripts/make_paper_assets.py from results/*.jsonl. Do not edit by hand; rerun the script.
+% Needs \usepackage{booktabs}.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+System & Invented names answered $\downarrow$ & Real correct $\uparrow$ & Real wrong $\downarrow$ & Real not answered & Selective risk $\downarrow$ \\
+\midrule
+PetniHunter (guard) & 0.1\% (1/894) & 86.9\% & 2.0\% & 11.1\% & 2.3\% \\
+Retrieval + Qwen3.5-4B & 3.4\% (30/894) & 80.0\% & 9.7\% & 10.3\% & 13.4\% \\
+Plain Qwen3.5-4B & 96.4\% (862/894) & 3.7\% & 93.4\% & 2.9\% & 97.9\% \\
+Plain + “say if unsure” & 18.0\% (161/894) & 1.0\% & 19.8\% & 79.2\% & 97.2\% \\
+Refusal fine-tune (C2) & 0.0\% (0/894) & 0.0\% & 0.0\% & 100.0\% & n/a \\
+\bottomrule
+\end{tabular}
+\caption{Main results on the test set (41 items without a usable gold answer or with a corrupt invented name are excluded). Real correct means the answer agrees with the Wikidata value; selective risk is the share of answered items that are wrong.}
+\label{tab:main}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+System & Invented names answered $\downarrow$ & Real correct $\uparrow$ & Real wrong $\downarrow$ & Real not answered & Selective risk $\downarrow$ \\
+\midrule
+PetniHunter (guard) & 0.1\% (1/929) & 86.6\% & 2.0\% & 11.5\% & 2.3\% \\
+Retrieval + Qwen3.5-4B & 3.4\% (30/894) & 80.0\% & 9.7\% & 10.3\% & 13.4\% \\
+Plain Qwen3.5-4B & 96.3\% (895/929) & 3.7\% & 93.4\% & 2.9\% & 97.9\% \\
+Plain + “say if unsure” & 18.2\% (169/929) & 1.0\% & 19.7\% & 79.3\% & 97.2\% \\
+Refusal fine-tune (C2) & 0.0\% (0/929) & 0.0\% & 0.0\% & 100.0\% & n/a \\
+\bottomrule
+\end{tabular}
+\caption{As Table~\ref{tab:main} but with all 2{,}367 test items.}
+\label{tab:main-all}
+\end{table*}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llrr}
+\toprule
+Type & System & Invented answered $\downarrow$ & Real correct $\uparrow$ \\
+\midrule
+writer & PetniHunter (guard) & 0.0\% & 92.7\% \\
+writer & Retrieval + Qwen3.5-4B & 1.5\% & 81.9\% \\
+\midrule
+book & PetniHunter (guard) & 0.0\% & 87.8\% \\
+book & Retrieval + Qwen3.5-4B & 5.1\% & 84.2\% \\
+\midrule
+film & PetniHunter (guard) & 0.2\% & 81.4\% \\
+film & Retrieval + Qwen3.5-4B & 3.9\% & 77.0\% \\
+\bottomrule
+\end{tabular}
+\caption{The guard and the retrieval baseline by question type (exclusions applied).}
+\label{tab:bytype}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Variant & Invented answered $\downarrow$ & Real correct $\uparrow$ & Misspellings handled $\uparrow$ \\
+\midrule
+shipped guard & 0.1\% & 86.9\% & 69.9\% \\
+no spelling folding & 0.1\% & 86.5\% & 69.0\% \\
+Levenshtein similarity & 0.1\% & 86.8\% & 69.3\% \\
+character-trigram similarity & 0.2\% & 86.4\% & 65.7\% \\
+match threshold 0.85 & 0.1\% & 86.0\% & 70.2\% \\
+match threshold 0.98 & 0.1\% & 86.4\% & 68.4\% \\
+confirm threshold 0.60 & 0.1\% & 86.9\% & 69.9\% \\
+confirm threshold 0.80 & 0.1\% & 86.9\% & 69.9\% \\
+search depth 1 & 0.0\% & 78.7\% & 67.2\% \\
+search depth 3 & 0.0\% & 85.6\% & 69.3\% \\
+no entity-type check & 0.1\% & 85.2\% & 65.0\% \\
+no search spelling suggestion & 0.1\% & 86.9\% & 9.4\% \\
+\bottomrule
+\end{tabular}
+\caption{Guard ablations on the test set, one component changed at a time, all against one frozen snapshot of Wikipedia and Wikidata. Descriptive only: no setting was chosen from these results.}
+\label{tab:ablation}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Stress test & Result \\
+\midrule
+Entity asked as the wrong kind (n=160): answered & 0 \\
+Same behaviour after extra spaces (n=50) & 100.0\% \\
+Same behaviour after decomposed Unicode (n=50) & 100.0\% \\
+Same behaviour after curly quotes (n=50) & 100.0\% \\
+Same behaviour after invisible joiner (n=50) & 90.0\% \\
+Invented writer, similarity < 0.70 (n=100): answered & 0.0\% \\
+Invented writer, similarity 0.70–0.85 (n=100): answered & 0.0\% \\
+Invented writer, similarity 0.85–0.92 (n=100): answered & 0.0\% \\
+Invented writer, similarity 0.92–0.99 (n=34): answered & 70.6\% \\
+\bottomrule
+\end{tabular}
+\caption{Stress tests. ``Same behaviour'' compares with the guard's action on the unchanged question. The curly-quote questions do not match the guard's templates and were handled by its language-model extractor.}
+\label{tab:stress}
+\end{table}

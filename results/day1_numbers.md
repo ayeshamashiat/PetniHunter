@@ -61,6 +61,12 @@ results/guard_fresh.jsonl: 2367 rows; run dates {'2026-12-10': 2241, '2026-12-14
 
 ```
 
+## 6c. Stress tests: cross-type probes and meaning-preserving changes (data/stress/)
+
+```
+/bin/sh: 1: python: not found
+```
+
 ## 8. Ambiguous questions (same name, different entity, different gold)
 
 ```

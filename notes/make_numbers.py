@@ -49,6 +49,7 @@ def run(cmd, env=None):
 for title, cmd in (("6. Ghost similarity to real titles (circularity check)", "python notes/ghost_similarity.py results/guard_fresh.jsonl | head -16"),
                    ("7. Why real items are not answered (saved run)", "python notes/film_failures.py | head -16"),
                    ("6b. Retrieval baseline: are its 'wrong' answers model errors or source disagreement?", "python notes/rag_wrong_analysis.py"),
+                   ("6c. Stress tests: cross-type probes and meaning-preserving changes (data/stress/)", "python notes/stress_report.py 2>&1 | grep -v excluded"),
                    ("8. Ambiguous questions (same name, different entity, different gold)", "python notes/ambiguous_questions.py"),
                    ("9. Scorer audit (flaws in common.py)", "python notes/scorer_audit.py | grep -v '^   '"),
                    ("10. Missing gold answers (Wikidata)", "python notes/gold_check.py"),

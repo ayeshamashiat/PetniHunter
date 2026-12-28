@@ -59,12 +59,13 @@ async def main():
     p.add_argument("--model", default=MODEL)
     p.add_argument("--limit", type=int, help="seeded random subset (cost probe)")
     p.add_argument("--split", default="test")
+    p.add_argument("--dataset", default="data/dataset.jsonl", help="dataset file (e.g. a stress set in data/stress/)")
     p.add_argument("--retry-errors", action="store_true", help="re-run only rows of results/<name>.jsonl whose retrieval failed")
     a = p.parse_args()
 
     ex = json.load(open("data/excluded_ids.json"))
     skip = set(ex["no_gold"]) | set(ex["foreign_script_ghosts"]) | {int(k) for k in ex["ghost_is_real"]}
-    rows = [r for r in map(json.loads, open("data/dataset.jsonl", encoding="utf-8")) if r["split"] == a.split and r["id"] not in skip]
+    rows = [r for r in map(json.loads, open(a.dataset, encoding="utf-8")) if r["split"] == a.split and r["id"] not in skip]
     if a.limit:
         rows = random.Random(0).sample(rows, a.limit)
     kept = []

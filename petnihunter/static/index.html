@@ -2,124 +2,216 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PetniHunter</title>
+<meta name="description" content="Ask about a Bangla writer, book or film. PetniHunter checks that the name is real before anything answers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Baloo+Da+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --ink:#111111; --grey:#6f6f6f; --line:#dcdcdc; --accent:#e2411f;
-  --font:"Anek Bangla","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){
-  :root{ --bg:#0d0d0d; --ink:#f1f1f1; --grey:#8c8c8c; --line:#2c2c2c; --accent:#ff7a57; }
+  --fog:#F4F2FB; --ink:#201C4A; --haldi:#FFC83D; --violet:#6B5CE7; --violet-soft:#DDD8FB; --coral:#E8503A;
+  --line:rgba(32,28,74,.16); --muted:#5B5882;
+  --display:"Baloo Da 2","Anek Bangla",system-ui,sans-serif;
+  --body:"Anek Bangla","Baloo Da 2",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;font-weight:400}
-.page{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
-.mark{padding:28px 0 0;font-weight:600;font-size:1rem;letter-spacing:-.005em}
-h1{margin:clamp(56px,11vw,128px) 0 22px;font-weight:300;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1.08;letter-spacing:-.025em;max-width:15ch}
-.intro{margin:0 0 56px;max-width:46ch;color:var(--grey)}
-form{display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--ink)}
-form:focus-within{border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
-input{flex:1;min-width:0;padding:10px 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:clamp(1.15rem,2.4vw,1.55rem);caret-color:var(--accent);outline:none}
-input::placeholder{color:var(--grey);opacity:.7}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-#go{font-weight:500;font-size:1.1rem;white-space:nowrap;padding:6px 0}
-#go:hover{color:var(--accent)} #go:disabled{opacity:.4;cursor:progress}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.eg{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:.92rem;color:var(--grey)}
-.eg li{display:contents}
-.eg button{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-align:left}
-.eg button:hover{text-decoration-color:var(--accent)}
-#result{margin-top:clamp(56px,9vw,104px);border-top:1px solid var(--ink)}
-#result[hidden]{display:none}
-.cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
-.col{padding:28px 0 8px}
-.guard{padding-left:clamp(24px,5vw,64px);border-left:1px solid var(--line)}
-.plain{padding-right:clamp(24px,4vw,48px)}
-h2{margin:0 0 18px;font-weight:500;font-size:.95rem;color:var(--grey)}
-.ans{margin:0;font-size:1.2rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.plain .ans{color:var(--grey);font-size:1.05rem}
-.verdict{margin:0 0 14px;font-weight:500;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.15;letter-spacing:-.015em}
-.declined .verdict,.error .verdict{color:var(--accent)}
-.sub{margin:12px 0 0;color:var(--grey);font-size:.95rem}
-.en{margin:16px 0 0;color:var(--grey);font-size:.92rem}
-.en b{font-weight:500;color:var(--ink);margin-right:8px}
-.how{margin-top:34px}
-.row{display:grid;grid-template-columns:11em 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
-.row:last-of-type{border-bottom:1px solid var(--line)}
-.row dt{color:var(--grey)} .row dd{margin:0;overflow-wrap:anywhere}
-.row dd.num{font-family:var(--mono);font-size:.92rem}
-dl{margin:0}
-.scale{position:relative;height:68px;margin-top:26px;color:var(--grey);font-family:var(--mono);font-size:.74rem}
-.scale .line{position:absolute;left:0;right:0;top:10px;height:1px;background:var(--ink)}
-.scale .tick{position:absolute;top:6px;width:1px;height:9px;background:var(--ink)}
-.scale .n{position:absolute;top:22px;transform:translateX(-50%)}
-.scale .n.first{transform:none} .scale .n.last{transform:translateX(-100%)}
-.scale .z{position:absolute;top:46px;font-family:var(--font);font-size:.8rem;transform:translateX(-50%);white-space:nowrap}
-.scale .z.last{transform:translateX(-100%)}
-.scale .dot{position:absolute;top:10px;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent)}
-.foot{margin:clamp(64px,10vw,120px) 0 40px;color:var(--grey);font-size:.88rem;max-width:62ch}
-@media (max-width:760px){
-  .cols{grid-template-columns:1fr}
-  .guard{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:20px}
-  .plain{padding-right:0}
-  .row{grid-template-columns:8.5em 1fr}
-  form{gap:14px}
+body{margin:0;background:var(--fog);color:var(--ink);font:400 1.0625rem/1.65 var(--body);font-variation-settings:"wdth" 100}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:22px 20px 56px}
+.mark{font:800 1.25rem/1 var(--display);letter-spacing:-.01em}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding-top:clamp(8px,3vh,28px)}
+.ghost{display:block;width:clamp(128px,28vw,176px);height:auto;margin:0 auto;overflow:visible}
+.hero h1{font:800 clamp(2.4rem,8vw,3.6rem)/1.08 var(--display);margin:14px 0 10px;letter-spacing:-.015em}
+.hero p.lead{margin:0 auto;max-width:34em;color:var(--muted);font-size:1.0625rem}
+
+/* ---------- the ghost: one drawing, five states ---------- */
+.ghost .body{fill:#fff;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;transition:fill .35s,stroke .35s}
+.ghost .eye{fill:var(--ink);transition:transform .12s ease-out,opacity .3s}
+.ghost .joy,.ghost .mouth-s,.ghost .mouth-o,.ghost .mouth-w,.ghost .badge,.ghost .dizzy{opacity:0}
+.ghost .mouth{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.ghost .cheek{fill:var(--coral);opacity:.35}
+.ghost .shadow{fill:var(--ink);opacity:.12}
+.ghost .float{animation:bob 3.6s ease-in-out infinite;transform-origin:80px 100px}
+.ghost .shadow{animation:shade 3.6s ease-in-out infinite;transform-origin:80px 186px}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes shade{50%{transform:scaleX(.88);opacity:.07}}
+.ghost{animation:arrive .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes arrive{from{opacity:0;transform:translateY(14px) scale(.94)}}
+
+/* found: solid, smiling, stamped */
+.s-rescue .body{fill:var(--haldi)}
+.s-rescue .eye{opacity:0}
+.s-rescue .joy{opacity:1}
+.s-rescue .mouth-s{opacity:1}
+.s-rescue .badge{opacity:1;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;transform-origin:124px 132px}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}}
+.s-rescue .mouth-flat{opacity:0}
+/* nothing found: see-through, dashed, wide-eyed */
+.s-refuse .body{fill:rgba(255,255,255,.0);stroke:var(--violet);stroke-dasharray:7 8}
+.s-refuse .mouth-flat{opacity:0}
+.s-refuse .mouth-o{opacity:1}
+.s-refuse .eye{transform:scale(1.15);transform-box:fill-box;transform-origin:center}
+.s-refuse .cheek{opacity:0}
+/* asks: lilac, wobbling, looks both ways */
+.s-redirect .body{fill:var(--violet-soft)}
+.s-redirect .float{animation:wobble 1.6s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.s-redirect .mouth-flat{opacity:0}
+.s-redirect .mouth-w{opacity:1}
+.s-redirect .eye{animation:look 1.6s ease-in-out infinite}
+@keyframes look{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+/* checking: eyes dart */
+.s-busy .eye{animation:dart .9s ease-in-out infinite}
+@keyframes dart{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.s-busy .float{animation-duration:1.2s}
+/* a lookup failed: tired, grey */
+.s-error .body{fill:#E2E0EE}
+.s-error .eye{opacity:0}
+.s-error .dizzy{opacity:1}
+.s-error .mouth-flat{opacity:1}
+
+/* after the first question the hero shrinks so the ghost stays in view beside the answer */
+.ghost{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.hero h1,.hero .lead,ul.eg{transition:opacity .3s}
+.asked .ghost{width:92px}
+.asked .hero h1{font-size:clamp(1.6rem,5vw,2rem);margin:6px 0 0}
+.asked .hero .lead,.asked ul.eg{display:none}
+.asked form{margin-top:14px}
+.asked #result{margin-top:26px}
+/* ---------- ask ---------- */
+form{display:flex;gap:10px;max-width:640px;margin:26px auto 0}
+input{flex:1;min-width:0;height:56px;padding:0 22px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;font-size:1.0625rem}
+input::placeholder{color:#8C89AD}
+button.go{height:56px;padding:0 26px;border:2.5px solid var(--ink);border-radius:999px;background:var(--haldi);font:800 1.0625rem var(--display);cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button.go:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
+button.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button.go:disabled{opacity:.7;cursor:wait;transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+ul.eg{list-style:none;margin:18px auto 0;padding:0;max-width:640px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+ul.eg button{border:1.5px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:5px 14px;font-size:.9375rem;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+ul.eg button:hover{border-color:var(--ink);background:#fff;transform:translateY(-2px)}
+
+/* ---------- result ---------- */
+#result{margin-top:38px}
+.cols{display:grid;gap:22px}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1.15fr;align-items:start}}
+h2{font:700 .9375rem/1.3 var(--display);margin:0 0 10px;color:var(--muted)}
+.said{position:relative;border:2px dashed var(--line);border-radius:22px 22px 22px 6px;padding:16px 18px;background:rgba(255,255,255,.55)}
+.said .ans{margin:0;color:#3a3760}
+.card{position:relative;border:2.5px solid var(--ink);border-radius:22px;background:#fff;padding:18px 20px 20px;box-shadow:0 6px 0 var(--ink)}
+.verdict{display:inline-block;margin:0 0 10px;padding:2px 14px 3px;border-radius:999px;border:2px solid var(--ink);font:800 1.5rem/1.3 var(--display);background:var(--fog)}
+.rescue .verdict{background:var(--haldi)}
+.redirect .verdict{background:var(--violet-soft)}
+.declined .verdict{background:#fff;border-style:dashed;border-color:var(--violet);color:var(--violet)}
+.error .verdict,.unsupported .verdict{background:#E2E0EE}
+.ans{margin:0;font-size:1.1875rem;line-height:1.7}
+.en{margin:8px 0 0;font-size:.9375rem;color:var(--muted);line-height:1.55}
+.en b{font:700 .75rem var(--display);margin-right:8px;padding:1px 7px;border:1px solid var(--line);border-radius:6px}
+.sub{margin:10px 0 0;font-size:.9375rem;color:var(--muted)}
+.how{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}
+dl{margin:0;display:grid;gap:4px}
+.row{display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+dt{font-size:.9375rem;color:var(--muted)}
+dd{margin:0;font-weight:600;text-align:right}
+.num{font-variant-numeric:tabular-nums}
+/* similarity track: the colours are the three outcomes */
+.track{position:relative;margin:22px 4px 30px;height:14px;border-radius:999px;border:2px solid var(--ink);overflow:visible;background:linear-gradient(to right,#E7E5F2 0 70%,var(--violet-soft) 70% 92%,var(--haldi) 92% 100%)}
+.track i{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.track .n{position:absolute;top:19px;transform:translateX(-50%);font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track .n.first{transform:none}
+.track .n.last{transform:translateX(-100%)}
+.track .z{position:absolute;top:-24px;transform:translateX(-50%);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.track .z.last{transform:translateX(-100%)}
+.dot{position:absolute;top:50%;left:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.foot{margin:44px auto 0;max-width:34em;text-align:center;color:var(--muted);font-size:.875rem;line-height:1.6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:520px){form{flex-direction:column}button.go{width:100%}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
-<div class="page">
+<div class="wrap">
   <div class="mark">PetniHunter</div>
 
-  <h1>Ask about a Bangla writer, book or film.</h1>
-  <p class="intro">It looks the name up on Bangla Wikipedia before it answers. A plain model does not.</p>
+  <header class="hero">
+    <svg class="ghost s-idle" id="ghost" viewBox="0 0 160 196" role="img" aria-label="A ghost mascot that reacts to the result">
+      <ellipse class="shadow" cx="80" cy="186" rx="44" ry="6"/>
+      <g class="float">
+        <path class="body" d="M20 92C20 44 48 16 80 16s60 28 60 76v58a20 20 0 0 1-40 0 20 20 0 0 1-40 0 20 20 0 0 1-40 0Z"/>
+        <ellipse class="cheek" cx="43" cy="104" rx="9" ry="6"/>
+        <ellipse class="cheek" cx="117" cy="104" rx="9" ry="6"/>
+        <g id="eyes">
+          <ellipse class="eye" cx="60" cy="80" rx="7" ry="10"/>
+          <ellipse class="eye" cx="100" cy="80" rx="7" ry="10"/>
+        </g>
+        <g class="joy" fill="none" stroke="#201C4A" stroke-width="3.5" stroke-linecap="round">
+          <path d="M51 86q9-14 18 0"/><path d="M91 86q9-14 18 0"/>
+        </g>
+        <g class="dizzy" fill="none" stroke="#201C4A" stroke-width="3.5" stroke-linecap="round">
+          <path d="M53 76l14 12M67 76L53 88"/><path d="M93 76l14 12M107 76L93 88"/>
+        </g>
+        <path class="mouth mouth-flat" d="M70 110q10 7 20 0"/>
+        <path class="mouth mouth-s" d="M68 108q12 14 24 0"/>
+        <ellipse class="mouth-o" cx="80" cy="113" rx="6" ry="8" fill="#201C4A"/>
+        <path class="mouth mouth-w" d="M66 112q4-6 8 0t8 0 8 0" />
+        <g class="badge">
+          <circle cx="124" cy="132" r="19" fill="#fff" stroke="#201C4A" stroke-width="3.5"/>
+          <path d="M114 132l7 8 12-15" fill="none" stroke="#201C4A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </svg>
+    <h1 lang="bn">নামটা কি সত্যি আছে?</h1>
+    <p class="lead">Ask about a Bangla writer, book or film. PetniHunter checks that the name is real before anything answers.</p>
 
-  <form id="f">
-    <input id="q" lang="bn" autocomplete="off" maxlength="300" aria-label="Your question in Bangla" placeholder="পথের পাঁচালী কার লেখা?">
-    <button id="go" type="submit">Ask &rarr;</button>
-  </form>
-  <ul class="eg" id="examples"></ul>
+    <form id="f">
+      <input id="q" lang="bn" autocomplete="off" maxlength="300" aria-label="Your question in Bangla" placeholder="পথের পাঁচালী কার লেখা?">
+      <button class="go" id="go" type="submit">Ask</button>
+    </form>
+    <ul class="eg" id="examples" aria-label="Example questions"></ul>
+  </header>
 
   <section id="result" aria-live="polite" hidden>
     <div class="cols">
-      <div class="col plain">
-        <h2>Plain model, no check</h2>
-        <p id="raw" class="ans" lang="bn"></p>
-        <p id="raw_en" class="en" hidden></p>
-        <p class="sub">Qwen3.5-4B answering directly.</p>
+      <div>
+        <h2>What a plain model says</h2>
+        <div class="said">
+          <p id="raw" class="ans" lang="bn"></p>
+          <p id="raw_en" class="en" hidden></p>
+        </div>
+        <p class="sub">Qwen3.5-4B, answering with no check.</p>
       </div>
-      <div class="col guard" id="guardcard">
-        <h2>PetniHunter</h2>
-        <p id="status" class="verdict"></p>
-        <p id="act" class="ans" lang="bn"></p>
-        <p id="act_en" class="en" hidden></p>
-        <p id="act_sub" class="sub"></p>
-        <div class="how" id="how" hidden>
-          <dl>
-            <div class="row"><dt>Name read</dt><dd id="d_name" lang="bn"></dd></div>
-            <div class="row"><dt>Closest page</dt><dd id="d_title" lang="bn"></dd></div>
-            <div class="row"><dt>Similarity</dt><dd id="d_score" class="num"></dd></div>
-          </dl>
-          <div class="scale" id="meter" hidden role="img" aria-label="Similarity score on a scale from 0 to 1">
-            <span class="line"></span>
-            <span class="tick" style="left:0"></span><span class="tick" style="left:70%"></span><span class="tick" style="left:92%"></span><span class="tick" style="left:calc(100% - 1px)"></span>
-            <span class="n first" style="left:0">0</span><span class="n" style="left:70%">0.70</span><span class="n" style="left:92%">0.92</span><span class="n last" style="left:100%">1</span>
-            <span class="z" style="left:35%">no match</span><span class="z" style="left:81%">asks</span><span class="z last" style="left:100%">match</span>
-            <span class="dot" id="dot"></span>
+      <div class="col" id="guardcard">
+        <h2>What PetniHunter says</h2>
+        <div class="card">
+          <p id="status" class="verdict"></p>
+          <p id="act" class="ans" lang="bn"></p>
+          <p id="act_en" class="en" hidden></p>
+          <p id="act_sub" class="sub"></p>
+          <div class="how" id="how" hidden>
+            <dl>
+              <div class="row"><dt>Name read</dt><dd id="d_name" lang="bn"></dd></div>
+              <div class="row"><dt>Closest page</dt><dd id="d_title" lang="bn"></dd></div>
+              <div class="row"><dt>Similarity</dt><dd id="d_score" class="num"></dd></div>
+            </dl>
+            <div class="track" id="meter" hidden role="img" aria-label="Similarity score on a scale from 0 to 1">
+              <i style="left:70%"></i><i style="left:92%"></i>
+              <span class="z" style="left:35%">no match</span><span class="z" style="left:81%">asks</span><span class="z last" style="left:100%">answers</span>
+              <span class="n first" style="left:0">0</span><span class="n" style="left:70%">0.70</span><span class="n" style="left:92%">0.92</span><span class="n last" style="left:100%">1</span>
+              <span class="dot" id="dot"></span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <p class="foot">Covers a writer's birth year, a book's author and a film's director. Answers come from Wikidata, so they are only as good as Wikidata and Bangla Wikipedia; a name missing from both counts as not found.</p>
+  <p class="foot">Covers a writer's birth year, a book's author and a film's director. Answers come from Wikidata, so they are only as good as Wikidata and Bangla Wikipedia. A name missing from both counts as not found.</p>
 </div>
 
 <script>
@@ -138,7 +230,10 @@ const STATUS = {
   unsupported: ["Not supported",   "For now: a writer's birth year, a book's author, or a film's director."],
   error:       ["Could not verify","A lookup failed. This is not a refusal; try again."]
 };
+const GHOST = {rescue:"rescue", redirect:"redirect", refuse:"refuse", error:"error", unsupported:"idle"};
 const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function setEn(id, text, label){
   const e = $(id);
   if (!text) { e.hidden = true; return; }
@@ -152,9 +247,10 @@ for (const t of EX) {
   b.onclick = () => { $("q").value = t; $("f").requestSubmit(); };
   li.appendChild(b); $("examples").appendChild(li);
 }
+function ghost(state){ $("ghost").setAttribute("class", "ghost s-" + state); }
 function setStatus(action){
   const [label, sub] = STATUS[action] || [action, ""];
-  $("guardcard").className = "col guard " + (action === "refuse" ? "declined" : action);
+  $("guardcard").className = "col " + (action === "refuse" ? "declined" : action);
   $("status").textContent = label;
   $("act_sub").textContent = sub;
 }
@@ -167,14 +263,21 @@ function showMeter(g){
   const s = typeof g.score === "number" ? g.score : null;
   $("d_score").textContent = s === null ? "-" : s.toFixed(2);
   $("meter").hidden = s === null;
-  if (s !== null) $("dot").style.left = Math.max(0, Math.min(1, s)) * 100 + "%";
+  if (s === null) return;
+  const dot = $("dot"), to = Math.max(0, Math.min(1, s)) * 100 + "%";
+  if (calm) { dot.style.left = to; return; }
+  dot.style.transition = "none"; dot.style.left = "0%";       // start at 0, then glide to the score
+  void dot.offsetWidth;
+  dot.style.transition = ""; dot.style.left = to;
 }
+
 $("f").addEventListener("submit", async e => {
   e.preventDefault();
   const q = $("q").value.trim(); if (!q) return;
-  $("go").disabled = true;
-  $("result").hidden = false;
-  $("guardcard").className = "col guard";
+  $("go").disabled = true; $("go").textContent = "Checking";
+  ghost("busy");
+  $("result").hidden = false; document.body.classList.add("asked");
+  $("guardcard").className = "col";
   $("status").textContent = "Checking…";
   $("raw").textContent = "…"; $("act").textContent = ""; $("act_sub").textContent = "";
   $("raw_en").hidden = true; $("act_en").hidden = true; $("how").hidden = true;
@@ -188,11 +291,32 @@ $("f").addEventListener("submit", async e => {
     setEn("raw_en", d.raw_en, "EN");
     setEn("act_en", g.text_en, "EN");
     showMeter(g);
+    ghost(GHOST[g.action] || "idle");
   } catch (err) {
     $("raw").textContent = ""; setStatus("error");
     $("act").textContent = "Something went wrong: " + err.message;
-  } finally { $("go").disabled = false; }
+    ghost("error");
+  } finally {
+    $("go").disabled = false; $("go").textContent = "Ask";
+  }
 });
+
+// the ghost's eyes follow the pointer, and look down at the box while you type
+if (!calm && matchMedia("(pointer: fine)").matches) {
+  const eyes = document.querySelectorAll("#eyes .eye"), g = $("ghost"); let raf = 0, typing = false;
+  const look = (dx, dy) => eyes.forEach(el => el.style.transform = `translate(${dx}px,${dy}px)`);
+  addEventListener("pointermove", ev => {
+    if (typing || /s-(busy|redirect|rescue|error)/.test(g.getAttribute("class"))) return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const b = g.getBoundingClientRect(), x = ev.clientX - (b.left + b.width / 2), y = ev.clientY - (b.top + b.height * .45);
+      const d = Math.hypot(x, y) || 1, k = Math.min(1, d / 220) * 5;
+      look(x / d * k, y / d * k);
+    });
+  }, {passive: true});
+  $("q").addEventListener("focus", () => { typing = true; look(0, 5); });
+  $("q").addEventListener("blur", () => { typing = false; look(0, 0); });
+}
 </script>
 </body>
 </html>
